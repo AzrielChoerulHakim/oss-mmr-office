@@ -1,48 +1,15 @@
 # OSS MMR Office
 
-Sistem administrasi internal sederhana untuk Mohammad Muchsin & Rekan.
+Aplikasi administrasi internal satu pengguna: Mohammad Muchsin.
 
-## Scope V1
+- Register Surat Masuk (8 kolom) dan Surat Keluar (7 kolom), CRUD, pencarian, filter bulan, template, impor dan export Excel.
+- Agenda mingguan di dashboard. Minggu Senin–Minggu WIB, reset tampilan Senin 00.00 WIB (akhir Minggu malam), agenda minggu baru tampil mulai Senin 05.00 WIB. Agenda lama tidak dihapus dari database. Jadwal diinput manual.
+- Login satu akun melalui Supabase Auth dan RLS berbasis UUID. Tidak ada public registration.
 
-- Login satu pengguna: Mohammad Muchsin
-- Dashboard
-- Surat Masuk
-- Surat Keluar
-- Jadwal Pak Muchsin
-- Download Surat Masuk ke Excel
-- Download Surat Keluar ke Excel
+## Menjalankan
 
-## Format Register
+Lihat [setup](docs/SETUP.md). Jalankan npm install, npm test, npm run dev, npm run build. Jangan menyimpan password, data surat asli, atau secret key di GitHub.
 
-Export Excel mengikuti struktur register administrasi kantor:
+## Format
 
-### Surat Masuk
-No | Tanggal Terima | Terima dari | Tanggal dan No. Surat | Perihal | Dit. Kpd. | Lamp | Kode
-
-### Surat Keluar
-No | Tanggal | Nomor Surat | Dari | Diterima | Kepada | Perihal | Lampiran | Kode
-
-Tanggal surat dan nomor surat tetap disimpan terpisah di database agar mudah dicari/filter, lalu dapat digabung secara visual pada output Excel.
-
-## Tidak termasuk V1
-
-- Upload/penyimpanan file surat
-- Case management
-- Client management
-- Billing
-- AI
-- Notifikasi
-- Multi-role kompleks
-
-## Setup
-
-Lihat [panduan konfigurasi](docs/SETUP.md). Password hanya di Supabase Auth, bukan di GitHub atau variabel frontend.
-
-## Stack
-
-- React + Vite
-- CSS
-- Supabase (Auth + PostgreSQL)
-- SheetJS / XLSX untuk export
-- Vercel untuk deployment
-- GitHub untuk source code
+Lihat [blueprint](docs/BLUEPRINT.md). Impor menggunakan template Excel, bukan file Word. Nomor register dibuat database, bukan menyalin nomor urut dari file. Template dan export memakai kolom yang sama. Pengirim/penerima dan tanggal/nomor surat dipisah di database, digabung di Excel.

@@ -1,84 +1,20 @@
-# OSS MMR Office — Blueprint V1
-
-## Navigasi
-
-- Dashboard
-- Surat Masuk
-- Surat Keluar
-- Jadwal Pak Muchsin
-
-## Authentication
-
-Hanya satu akun internal: Mohammad Muchsin. Login menggunakan ID pengguna dan password, tanpa pendaftaran publik. Email backend dikonfigurasi melalui VITE_MMR_AUTH_EMAIL; otorisasi database menggunakan satu UUID yang ditetapkan pada office_account.
+# Blueprint OSS MMR
 
 ## Surat Masuk
+No | Tanggal Terima | Terima dari | Tanggal dan no. surat | Perihal | Dit. Kpd. | Lamp | Kode
 
-Fields:
-- id
-- tanggal_terima
-- terima_dari
-- tanggal_surat
-- nomor_surat
-- perihal
-- ditujukan_kepada
-- lampiran
-- kode
-- created_at
-- updated_at
-
-Export:
-No | Tanggal Terima | Terima dari | Tanggal dan No. Surat | Perihal | Dit. Kpd. | Lamp | Kode
-
-Tanggal surat dan nomor surat tetap terpisah di database, lalu digabung secara visual pada export.
+Tanggal dan nomor surat disimpan terpisah; dalam Excel gunakan tanggal di baris pertama dan nomor surat di baris berikutnya. Tanggal yang diterima: YYYY-MM-DD, DD/MM/YYYY, tanggal Indonesia, atau tanggal numerik Excel.
 
 ## Surat Keluar
+No | Tanggal Surat | Nomor surat | Dari Diterima kepada | Perihal | Lampiran | Kode
 
-Fields:
-- id
-- tanggal
-- nomor_surat
-- dari
-- diterima
-- kepada
-- perihal
-- lampiran
-- kode
-- created_at
-- updated_at
+Pengirim dan penerima dipisahkan baris berisi tanda minus. Informasi diterima opsional ditandai Diterima:. Kode bebas (bisa tanggal atau klasifikasi), tidak diubah otomatis.
 
-Export:
-No | Tanggal | Nomor Surat | Dari | Diterima | Kepada | Perihal | Lampiran | Kode
+## Impor
+Gunakan template. Pratinjau dan validasi seluruh baris sebelum menyimpan; duplikat identik dan duplikat tanggal/nomor/pihak dilewati. Nomor urut sumber diabaikan. Export mengikuti filter. Data DOCX asli tidak dimasukkan ke repository.
 
-## Jadwal Pak Muchsin
+## Agenda
+Dashboard menampilkan tujuh hari Senin–Minggu WIB. Minggu lama hilang dari tampilan tepat Senin 00.00 WIB; minggu baru ditampilkan mulai 05.00 WIB. Tanggal di luar minggu berjalan tetap tersimpan. Browser memeriksa waktu setiap detik dan ketika kembali aktif; tidak ada cron penghapusan atau pengisian otomatis. Saat aplikasi ditutup, periode dihitung kembali ketika dibuka. Input jadwal manual, perubahan atau penghapusan dapat dilakukan dari agenda saat tampil.
 
-Fields:
-- id
-- tanggal
-- jam
-- kegiatan
-- lokasi
-- keterangan
-- created_at
-- updated_at
-
-Tidak ada export khusus jadwal pada V1.
-
-## Database
-
-- profiles
-- office_account
-- incoming_letters
-- outgoing_letters
-- schedules
-
-## Security
-
-Gunakan Supabase Auth dan Row Level Security (RLS). Nonaktifkan public registration dan anonymous sign-in pada Supabase Auth.
-
-## Register Number
-
-Nomor urut register bersifat permanen dan tidak renumber saat data lain dihapus.
-
-## Prinsip
-
-UI aplikasi ringkas dan nyaman digunakan. Output Excel mengikuti format register administrasi kantor. Tidak menyimpan/upload bentuk atau file surat.
+## Keamanan
+Satu akun Mohammad Muchsin, Supabase Auth dan RLS office_account. Password bukan variabel frontend. Tidak ada modul perkara, dokumen, atau keuangan.
