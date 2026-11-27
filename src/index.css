@@ -24,7 +24,7 @@ h2 { font-size: 23px; line-height: 1.35; }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; min-width: 0; }
 .brand strong { display: block; font-size: 20px; line-height: 1.25; }
 .brand small { display: block; color: #d2dfef; font-size: 12px; line-height: 1.45; margin-top: 4px; }
-.monogram { flex: none; width: 46px; height: 46px; border: 1px solid var(--gold); display: grid; place-items: center; color: #e4cb99; font: 700 19px Georgia,serif; letter-spacing: -2px; }
+.brand-logo { flex: none; display: block; width: 58px; height: auto; aspect-ratio: 220 / 164; object-fit: contain; border-radius: 5px; border: 1px solid #8bb5dd; }
 .shell { display: grid; grid-template-columns: 248px minmax(0,1fr); min-height: 100vh; }
 .sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; background: var(--navy); display: flex; flex-direction: column; padding: 28px 16px; color: white; }
 .sidebar nav { display: grid; gap: 8px; margin-top: 38px; }
@@ -193,7 +193,7 @@ tbody tr:nth-child(even) { background: #f5f7fa; }
 @media (max-width: 360px) {
   .brand strong { font-size: 18px; }
   .brand small { font-size: 11px; }
-  .monogram { width: 38px; height: 38px; }
+  .brand-logo { width: 46px; }
   .sidebar { padding-inline: 10px; }
   .sidebar nav button { font-size: 14px; }
   .workspace { padding-inline: 10px; }
@@ -214,4 +214,15 @@ tbody tr:nth-child(even) { background: #f5f7fa; }
 
 @media (max-width: 850px) and (min-height: 620px) {
   .sidebar { position: sticky; top: 0; z-index: 5; }
+}
+
+/* Official MMR artwork: retain original background and proportions. */
+.login-intro .brand-logo { width: 110px; }
+.login-intro .brand { gap: 16px; }
+@media (max-width: 850px) {
+  .login-intro .brand-logo { width: 86px; }
+}
+@media (max-width: 360px) {
+  .sidebar .brand { gap: 8px; }
+  .login-intro .brand-logo { width: 72px; }
 }
