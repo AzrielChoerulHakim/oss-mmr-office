@@ -4,7 +4,7 @@ Sistem administrasi internal sederhana untuk Mohammad Muchsin & Rekan.
 
 ## Scope V1
 
-- Login untuk 2 pengguna
+- Login satu pengguna: Mohammad Muchsin
 - Dashboard
 - Surat Masuk
 - Surat Keluar
@@ -34,10 +34,14 @@ Tanggal surat dan nomor surat tetap disimpan terpisah di database agar mudah dic
 - Notifikasi
 - Multi-role kompleks
 
+## Setup
+
+Lihat [panduan konfigurasi](docs/SETUP.md). Password hanya di Supabase Auth, bukan di GitHub atau variabel frontend.
+
 ## Stack
 
 - React + Vite
-- Tailwind CSS
+- CSS
 - Supabase (Auth + PostgreSQL)
 - SheetJS / XLSX untuk export
 - Vercel untuk deployment

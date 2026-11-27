@@ -111,7 +111,18 @@ create trigger set_schedules_updated_at
 before update on public.schedules
 for each row execute procedure public.set_updated_at();
 
--- RLS: authenticated users only. Both internal accounts have the same access.
+-- Exactly one explicitly authorized office account; no browser writes to this table.
+create table if not exists public.office_account (
+  singleton boolean primary key default true check (singleton),
+  user_id uuid not null unique references auth.users(id) on delete cascade
+);
+alter table public.office_account enable row level security;
+revoke all on public.office_account from public, anon, authenticated;
+grant select on public.office_account to authenticated;
+drop policy if exists "office account reads own authorization" on public.office_account;
+create policy "office account reads own authorization" on public.office_account for select to authenticated using (user_id = (select auth.uid()));
+
+-- RLS: access only for the designated office account.
 alter table public.profiles enable row level security;
 alter table public.incoming_letters enable row level security;
 alter table public.outgoing_letters enable row level security;
@@ -119,25 +130,32 @@ alter table public.schedules enable row level security;
 
 drop policy if exists "authenticated users can read profiles" on public.profiles;
 create policy "authenticated users can read profiles"
-on public.profiles for select to authenticated using (true);
+on public.profiles for select to authenticated using (id = (select auth.uid()) and exists (select 1 from public.office_account where user_id = (select auth.uid())));
 
 drop policy if exists "authenticated users can update own profile" on public.profiles;
 create policy "authenticated users can update own profile"
-on public.profiles for update to authenticated using (auth.uid() = id) with check (auth.uid() = id);
+on public.profiles for update to authenticated using (id = (select auth.uid()) and exists (select 1 from public.office_account where user_id = (select auth.uid()))) with check (id = (select auth.uid()) and exists (select 1 from public.office_account where user_id = (select auth.uid())));
 
 drop policy if exists "authenticated users can manage incoming letters" on public.incoming_letters;
 create policy "authenticated users can manage incoming letters"
-on public.incoming_letters for all to authenticated using (true) with check (true);
+on public.incoming_letters for all to authenticated using (exists (select 1 from public.office_account where user_id = (select auth.uid()))) with check (exists (select 1 from public.office_account where user_id = (select auth.uid())));
 
 drop policy if exists "authenticated users can manage outgoing letters" on public.outgoing_letters;
 create policy "authenticated users can manage outgoing letters"
-on public.outgoing_letters for all to authenticated using (true) with check (true);
+on public.outgoing_letters for all to authenticated using (exists (select 1 from public.office_account where user_id = (select auth.uid()))) with check (exists (select 1 from public.office_account where user_id = (select auth.uid())));
 
 drop policy if exists "authenticated users can manage schedules" on public.schedules;
 create policy "authenticated users can manage schedules"
-on public.schedules for all to authenticated using (true) with check (true);
+on public.schedules for all to authenticated using (exists (select 1 from public.office_account where user_id = (select auth.uid()))) with check (exists (select 1 from public.office_account where user_id = (select auth.uid())));
 
 -- Notes:
--- 1. Create exactly two users manually in Supabase Auth; public sign-up is disabled in the app.
--- 2. Do not create a Supabase Storage bucket for V1.
--- 3. Excel formatting is handled by the frontend export layer, matching the office register format.
+-- 1. Disable public sign-up and anonymous sign-in in Supabase Auth. Create one user in the dashboard.
+-- 2. Assign its UUID in office_account via the SQL editor (see docs/SETUP.md).
+-- 3. Do not create a Supabase Storage bucket for V1.
+-- 4. Excel formatting is handled by the frontend export layer, matching the office register format.
+
+-- Explicit Data API grants; RLS above remains the authorization boundary.
+revoke all on public.profiles, public.incoming_letters, public.outgoing_letters, public.schedules from anon;
+grant select, update on public.profiles to authenticated;
+grant select, insert, update, delete on public.incoming_letters, public.outgoing_letters, public.schedules to authenticated;
+grant usage on sequence public.incoming_letters_register_no_seq, public.outgoing_letters_register_no_seq to authenticated;

@@ -9,7 +9,7 @@
 
 ## Authentication
 
-Hanya 2 akun internal. Tidak ada public registration. Kedua akun memiliki akses aplikasi yang sama.
+Hanya satu akun internal: Mohammad Muchsin. Login menggunakan ID pengguna dan password, tanpa pendaftaran publik. Email backend dikonfigurasi melalui VITE_MMR_AUTH_EMAIL; otorisasi database menggunakan satu UUID yang ditetapkan pada office_account.
 
 ## Surat Masuk
 
@@ -66,13 +66,14 @@ Tidak ada export khusus jadwal pada V1.
 ## Database
 
 - profiles
+- office_account
 - incoming_letters
 - outgoing_letters
 - schedules
 
 ## Security
 
-Gunakan Supabase Auth dan Row Level Security (RLS). Tidak ada public registration.
+Gunakan Supabase Auth dan Row Level Security (RLS). Nonaktifkan public registration dan anonymous sign-in pada Supabase Auth.
 
 ## Register Number
 
